@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head >
+	<th:block th:replace="Fragment::header"></th:block>
+</head>
+<th:block th:replace="Fragment::bodyy"></th:block>
+		 <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Cột 1</th>
+                    <th>Cột 2</th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                  
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td></td>
+                    <td>Dữ liệu 2</td>
+                    <td>
+						<button class="item" data-toggle="tooltip" data-placement="top" title="sửa" onclick="handleEdit()">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <!-- Button Xóa -->
+                        <button class="item" data-toggle="tooltip" data-placement="top" title="xóa" onclick="handleDelete()">
+                            <i class="fas fa-trash"></i>
+                        </button>
+					</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+                       </th:block>
+     <th:block th:replace="Fragment::endbody"></th:block>                  
+</html>

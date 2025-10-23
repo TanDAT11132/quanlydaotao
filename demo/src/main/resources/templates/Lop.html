@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:insert="QLSV :: head">
+</head>
+<body>
+<div class="main-content" th:fragment="content">          
+            <div class="section__content section__content--p30">
+                <div class="container-fluid">
+            	<div class="row">          	
+                     <div class="col-md-12">
+                                <!-- DATA TABLE -->
+                          <h2 class="title-5 m-b-35">Quản Lý Lớp</h2>
+                          <div id="notialert">
+		  					  <div th:if="${error}" class="sufee-alert alert with-close alert-danger alert-dismissible fade show" id="ErrorAlert">
+    									<span class="badge badge-pill badge-danger">Error</span>
+    									<span th:text="${error}"></span>.
+    								<button type="button" class="close" data-dismiss="alert" aria-label="Close" onclick="closeAlert()">
+       									 <span aria-hidden="true">&times;</span>
+    								</button>
+							</div>
+							<div  th:if="${success}" class="sufee-alert alert with-close alert-success alert-dismissible fade show" id="SuccessAlert">
+   								<span class="badge badge-pill badge-success">Success</span>
+    							<span th:text="${success}"></span>.
+   								<button type="button" class="close" data-dismiss="alert" aria-label="Close" onclick="closeAlert()">
+     						   <span aria-hidden="true">&times;</span>
+    						</button>
+							</div>
+						</div>
+                              <div class="bg-white p-4 rounded shadow m-b-35" id="createForm">
+                             		<div class="d-flex justify-content-between align-items-center mb-4">
+                                 		<h4 class="mb-4">thêm Lớp</h4>
+                                 	<button class=" btn btn-danger btn-light btn-sm close-btn" onclick="closeForm()">
+   										 <i class="zmdi zmdi-close icon-close"></i> 
+								 	</button>
+                                 	</div>
+        							<form th:action="@{/Lop}" method="post">
+            							<div class="mb-3">
+                							<label for="input1" class="form-label">Tên Lớp</label>
+               								<input type="text" class="form-control"name="tenLop" pattern=".*\S.*" id="input1" required placeholder="Nhập tên Lop">
+           								 </div>
+           								 <div class = "mb-3">
+           								 	 <label class ="form-label" > Chọn Chuyên Ngành</label>
+           								 	  <select class="js-select2" name="idChuyenNganh">
+                                                <option th:each=" nganh: ${dscn}" th:value="${nganh.idChuyenNganh}" th:text = "${nganh.tenChuyenNganh}"></option>                                     
+                                            </select>
+           								 	
+           								 </div>
+            							<button type="submit" class="btn btn-success">Thêm</button>
+        							</form>
+    							</div>
+    								<div class="bg-white p-4 rounded shadow m-b-35" id="updateForm">
+                             		<div class="d-flex justify-content-between align-items-center mb-3">
+                                 		<h4 class="mb-3">Update Lớp</h4>
+                                 	<button class=" btn btn-danger btn-light btn-sm close-btn" onclick="closeFormud()">
+   										 <i class="zmdi zmdi-close icon-close"></i> 
+								 	</button>
+                                 	</div>
+        							<form th:action="@{/Lop/update}" method="post">
+        							<input type="hidden" name="_method" value="put">
+            							<div class="row">
+    										<div class="col-md-4 mb-3">
+       											 <label for="ipidkhoa" class="form-label">ID Lớp</label>
+     										    <input type="text" id="ipLop" name ="idLop" class="form-control bg-body-tertiary" onfocus="this.blur()" readonly pattern=".*\S.*" required placeholder="Nhập ID khoa">
+    										</div>
+    
+    										<div class="col-md-4 mb-3">
+        										 <label for="iptenkhoa" class="form-label">Tên Khoa</label>
+        										 <input type="text" id="iptenkhoa" class="form-control bg-body-tertiary" onfocus="this.blur()" readonly pattern=".*\S.*" required placeholder="Nhập tên khoa">
+    										</div>   										
+										</div>
+										<div class="row">
+											 <div class="mb-3 col-md-4">
+                							<label for="input1" class="form-label">Tên Lớp mới</label>
+               								<input type="text" class="form-control"name="tenLop" pattern=".*\S.*" id="iPTEN" required placeholder="Nhập tên Chuyên Ngành">
+           								 </div>
+           								  <div class="mb-3 col-md-4">
+           								  <label class ="form-label" > Chọn Chuyên Ngành</label>
+           								 	  <select class="js-select2" id="selected" name="idChuyenNganh">
+                                                <option th:each=" nganh: ${dscn}" th:value="${nganh.idChuyenNganh}" th:text = "${nganh.tenChuyenNganh}"></option>                                     
+                                            </select>
+           								 </div>
+										</div>
+										
+
+            							<button type="submit" class="btn btn-warning">Update</button>
+        							</form>
+    							</div>
+                                <div class="table-data__tool">
+                                    <div class="table-data__tool-left">
+                                        <div class="rs-select2--light rs-select2--md">
+                                             <select class="js-select2" id="khoaSelect" name="property">
+                                                <option selected="selected">Lọc theo ngành</option>
+                                                <option th:each=" nganh: ${dscn}" th:value="${nganh.idChuyenNganh}" th:text = "${nganh.tenChuyenNganh}"></option>
+                                            </select>
+                                            <div class="dropDownSelect2"></div>
+                                        </div>
+                                        <div class="rs-select2--light rs-select2--sm">
+                                            <select class="js-select2" >
+                                                <option selected="selected">Today</option>
+                                                <option >3 Days</option>
+                                                <option >1 Week</option>
+                                            </select>
+                                            <div class="dropDownSelect2"></div>
+                                        </div>
+                                        <button class="au-btn-filter">
+                                            <i class="zmdi zmdi-filter-list"></i>filters</button>
+                                         <div class="alert alert-success mb-0 d-inline-block" role="alert">
+											số lớp:<span th:text="' '+${#lists.size(DsLop)}"></span>
+										</div>
+                                    </div>
+                                    <div class="table-data__tool-right">
+                                        <button class="au-btn au-btn-icon au-btn--green au-btn--small" onclick="openForm()">
+                                            <i class="zmdi zmdi-plus"></i>add item</button>
+                                        <div class="rs-select2--dark rs-select2--sm rs-select2--dark2">
+                                            <select class="js-select2" name="type">
+                                                <option selected="selected">Export</option>
+                                                <option value="">Option 1</option>
+                                                <option value="">Option 2</option>
+                                            </select>
+                                            <div class="dropDownSelect2"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="table-responsive table-responsive-data2">
+                                    <table class="table table-data2">
+                                        <thead>
+                                            <tr>                                            
+                                                <th>Mã Lớp</th>
+                   								<th>Tên Lớp</th>
+                    							<th>Tên Ngành</th>
+                                                <th>Tên Khoa</th>
+                                                <th>Sĩ số</th>
+                                                <th></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                        <th:block th:each="lop : ${DsLop}">
+	
+                                            <tr  class="tr-shadow"  >
+                                               <td th:text="${lop.idLop}"></td>
+                                               <td th:text="${lop.tenLop}"></td>    
+                   								<td th:text="${lop.ChuyenNganh.tenChuyenNganh}"></td>                                                                                   
+                                                <td th:text="${lop.ChuyenNganh.khoa.tenKhoa}"> </td>
+                                                <td th:text="${lop.siSo}">                       
+                                                </td>
+                                                <td> </td>                                                                                                  
+                                               
+                                                <td>
+                                                    <div class="table-data-feature">                              
+                                                        <button class="item" data-toggle="tooltip" onclick="oprnFormud(this)" data-placement="top" title="Edit">
+                                                            <i class="zmdi zmdi-edit"></i>
+                                                        </button>
+                                                        <form class="table-data-feature"th:action="@{/Lop/delete/{id}(id=${lop.idLop})}" method="post">
+               			 `								<input type="hidden" name="_method" value="DELETE">
+                                                        	<button type="submit" class="item" onclick="return confirm('Bạn có chắc muốn xóa Lớp này?');" data-toggle="tooltip" data-placement="top" title="Delete">
+                                                            	<i class="zmdi zmdi-delete"></i>
+                                                        	</button>   
+                                                        </form>                                 
+                                                    </div>
+                                                </td>
+                                            </tr>    
+                                             <tr class="spacer" ></tr>    
+                                            </th:block>                                                                             
+                                        </tbody>
+                                    </table>
+                                     <div class="row">
+	<div class="col col-md-12">
+		<nav>
+			<ul th:if="${TotalPage > 1}" class="pagination justify-content-center" style="flex-wrap:wrap;">
+   				 <li th:if="${currentPage > 1}" class="page-item">
+       				 <span th:if="${query != null and query != ''}">
+            			<a th:href="@{/Khoa/search(query=${query}, page=${currentPage-1})}" class="page-link"><<</a>
+       				 </span>
+        			<span th:if="${query == null or query == ''}">
+          			   <a th:href="@{/Khoa(page=${currentPage-1})}" class="page-link"><<</a>
+      			    </span>
+    			</li>  
+    			<li th:each="i : ${#numbers.sequence(1, TotalPage)}" 
+       				th:classappend="${currentPage == i ? 'active' : ''}" 
+       				class="page-item">
+       				<span th:if="${query != null and query != ''}">
+           			   <a th:href="@{/Khoa/search(query=${query}, page=${i})}" class="page-link" th:text="${i}"></a>
+       				</span>
+       				<span th:if="${query == null or query == ''}">
+            			<a th:href="@{/Khoa(page=${i})}" class="page-link" th:text="${i}"></a>
+                    </span>
+   				</li>
+   				<li th:if="${currentPage < TotalPage}" class="page-item">
+        			<span th:if="${query != null and query != ''}">
+           				 <a th:href="@{/Khoa/search(query=${query}, page=${currentPage+1})}" class="page-link">>></a>
+                    </span>
+        			<span th:if="${query == null or query == ''}">
+            			<a th:href="@{/Khoa(page=${currentPage+1})}" class="page-link">>></a>
+        			</span>
+    			</li>
+			</ul>
+		</nav>
+	</div>
+</div>
+                                </div>
+                                <!-- END DATA TABLE -->
+                            </div>
+                        </div>
+                       </div>
+                       </div>
+            <!-- END MAIN CONTENT-->
+            <!-- END PAGE CONTAINER-->
+        </div>
+</body>
+</html>

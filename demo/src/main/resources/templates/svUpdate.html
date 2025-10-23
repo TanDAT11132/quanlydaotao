@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:insert="QLSV :: head">
+</head>
+<body>
+<div class="main-content" th:fragment="content">          
+     <div class="section__content section__content--p30">
+          <div class="container-fluid">
+            	<div class="row">          	
+                     <div class="col-md-12">
+   
+             <form th:action="@{/SinhVien/updatesv}" method="post" enctype="multipart/form-data" class="bg-white p-4 rounded shadow">
+             <input type="hidden" name="_method" value="PUT">
+	 <div class="d-flex justify-content-between align-items-center mb-4 ">
+       		 <h4 class="mb-4">Chỉnh Sửa Thông Tin Sinh Viên</h4>
+        	<button id="btnClose" type="button" class="btn btn-danger btn-light btn-sm close-btn">
+    			<i class="zmdi zmdi-close icon-close"></i>
+			</button>
+
+    </div>
+
+    <div class="row mb-3">
+   
+        <div class="col-md-4 d-flex align-items-center justify-content-center flex-column">
+            <label for="hinhAnhInput" class="d-block position-relative" style="cursor: pointer;">
+            	<img id="previewImage"  th:src="${sinhVien.hinhanh != null} ? @{/SinhVien/image/} + ${sinhVien.hinhanh} : 'https://via.placeholder.com/150'"
+               							 alt="Ảnh sinh viên" class="rounded-circle border" 
+                					 	 style="width: 120px; height: 120px; object-fit: cover; border-radius: 50%;">
+        	</label>
+        	<input type="file" id="hinhAnhInput" name="hinhAnh" accept="image/*" class="d-none">
+        	<button type="button" class="btn btn-primary mt-2" onclick="themanh()">Chọn Ảnh
+        						</button>
+        </div>
+
+        <!-- 4 thông tin quan trọng chia thành 2 hàng bên phải -->
+        <div class="col-md-8">
+            <div class="row">
+                <div class="col-md-6 col-12">
+                    <label class="form-label">Họ và Tên</label>
+                    <input type="text" class="form-control" name="hoTen" th:value="${sinhVien.hoTen}" required>
+                </div>
+                <div class="col-md-6 col-12">
+                    <label class="form-label">Ngày Sinh</label>
+                    <input type="date" class="form-control" name="ngaySinh" th:value="${sinhVien.ngaySinh}" required>
+                </div>
+                <div class="col-md-6 col-12 mt-3">
+                    <label class="form-label">Giới Tính</label>
+                    <select class="form-control" name="gioiTinh">
+                        <option value="Nam" th:selected="${sinhVien.gioiTinh == 'Nam'}">Nam</option>
+                        <option value="Nữ" th:selected="${sinhVien.gioiTinh == 'Nữ'}">Nữ</option>
+                    </select>
+                </div>
+                <div class="col-md-6 col-12 mt-3">
+                    <label class="form-label">Số Điện Thoại</label>
+                    <input type="tel" class="form-control" name="soDienThoai" th:value="${sinhVien.soDienThoai}" required>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mb-3">
+        <div class="col-md-4 col-12">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" name="email" th:value="${sinhVien.email}" required>
+        </div>
+        <div class="col-md-4 col-12">
+            <label class="form-label">CCCD/CMND</label>
+            <input type="text" class="form-control" name="cccdCmnd" th:value="${sinhVien.cccdCmnd}" required>
+        </div>
+        <div class="col-md-4 col-12">
+            <label class="form-label">Ngày Nhập Học</label>
+            <input type="date" class="form-control" name="ngayNhapHoc" th:value="${sinhVien.ngayNhapHoc}" required>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-4 col-12">
+            <label class="form-label">Trạng Thái Học Tập</label>
+            <input type="text" class="form-control" name="trangThaiHocTap" th:value="${sinhVien.trangThaiHocTap}" required>
+        </div>
+        <div class="col-md-4 col-12">
+        <label class="form-label">Lớp</label>
+            <select class="js-select2 form-control" name="idLop">
+                	<option th:each="lop : ${dsLop}" th:value="${lop.idLop}" th:text="${lop.tenLop}" th:selected="${lop.idLop == sinhVien.lop.idLop}"></option>
+           </select>
+        </div>
+        <div class="col-md-4 col-12">
+            <label class="form-label">Chuyên Ngành</label>
+            <input type="text" class="form-control" th:value="${sinhVien.lop.chuyenNganh.tenChuyenNganh}" readonly>
+        </div>
+    </div>
+	<div class="row mb-3">
+        <div class="col-md-4 col-12">
+            <label class="form-label">Mã sinh viên</label>
+            <input type="text" class="form-control" name="idSinhVien" th:value="${sinhVien.idSinhVien}" readonly>
+        </div>
+        <div class="col-md-4 col-12">
+            <label class="form-label">Khoa</label>
+            <input type="text" class="form-control" th:value="${sinhVien.lop.chuyenNganh.Khoa.idKhoa}" readonly>
+        </div>
+        	<div class="col-md-4 col-12">
+        		<button type="submit" class="au-btn au-btn-icon au-btn--green au-btn--small" style="margin-top: 2rem;">Lưu</button>
+    		</div>
+    </div>
+    
+</form>
+                     		
+                     </div>
+                 </div>
+           </div>
+      </div>
+      <script th:src="@{/asset/js/scUpdate.js}"></script> 
+  </div>  
+         
+</body>
+</html>

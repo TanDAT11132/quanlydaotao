@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:insert="QLSV :: head">
+</head>
+<body>
+<div class="main-content" th:fragment="content">         
+    <div class="section__content section__content--p30">
+        <div class="container-fluid">
+            <div class="row">           
+                <div class="col-md-12">
+                    <h2 class="title-5 m-b-35">Quản Lý Chương Trình</h2>
+                    <div id="notialert">
+                        <div th:if="${error}" class="sufee-alert alert with-close alert-danger alert-dismissible fade show" id="ErrorAlert">
+                            <span class="badge badge-pill badge-danger">Error</span>
+                            <span th:text="${error}"></span>.
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Close" onclick="closeAlert()">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div th:if="${success}" class="sufee-alert alert with-close alert-success alert-dismissible fade show" id="SuccessAlert">
+                            <span class="badge badge-pill badge-success">Success</span>
+                            <span th:text="${success}"></span>.
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Close" onclick="closeAlert()">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded shadow m-b-35" id="createForm">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h4 class="mb-4">Thêm Chương Trình</h4>
+                            <button class="btn btn-danger btn-light btn-sm close-btn" onclick="closeForm()">
+                                <i class="zmdi zmdi-close icon-close"></i> 
+                            </button>
+                        </div>
+                        <form th:action="@{/ChuongTrinh}" method="post">
+                            <div class="mb-3">
+                                <label class="form-label">Chọn Chuyên Ngành</label>
+                                <select class="js-select2" name="idChuyenNganh">
+                                    <option th:each="chuyenNganh : ${DsChuyenNganh}" th:value="${chuyenNganh.idChuyenNganh}" th:text="${chuyenNganh.tenChuyenNganh}"></option> 
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Chọn Môn Học</label>
+                                <select class="js-select2" name="idMonHoc">
+                                    <option th:each="monHoc : ${DsMonHoc}" th:value="${monHoc.idMonHoc}" th:text="${monHoc.tenMonHoc}"></option> 
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Học Kỳ</label>
+                                <input type="number" class="form-control" name="hocKy" required placeholder="Nhập học kỳ">
+                            </div>
+                            <button type="submit" class="btn btn-success">Thêm</button>
+                        </form>
+                        
+                    </div>
+                    <div class="bg-white p-4 rounded shadow m-b-35" id="updateForm">
+                             		<div class="d-flex justify-content-between align-items-center mb-3">
+                                 		<h4 class="mb-3">Update Chương trình</h4>
+                                 	<button class=" btn btn-danger btn-light btn-sm close-btn" onclick="closeFormud()">
+   										 <i class="zmdi zmdi-close icon-close"></i> 
+								 	</button>
+                                 	</div>
+        							<form th:action="@{/ChuongTrinh/update}" method="post">
+        							<input type="hidden" name="_method" value="put">
+            							
+     								<input type="hidden" id="ipidkhoa" name ="idMonHoc" class="form-control bg-body-tertiary" onfocus="this.blur()" readonly pattern=".*\S.*" required placeholder="Nhập ID khoa">
+    									
+     								<input type="hidden" id="ipchuyennganh"  name ="idChuyenNganh"class="form-control bg-body-tertiary" onfocus="this.blur()" readonly pattern=".*\S.*" required placeholder="Nhập ID khoa">
+    																													
+										<div class="mb-3">
+                                <label class="form-label">Chọn Chuyên Ngành</label>
+                                <select class="js-select2" id="selectcn" name="idChuyenNganh">
+                                    <option th:each="chuyenNganh : ${DsChuyenNganh}" th:value="${chuyenNganh.idChuyenNganh}" th:text="${chuyenNganh.tenChuyenNganh}"></option> 
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Chọn Môn Học</label>
+                                <select class="js-select2" id="selectmon"name="idMonHoc">
+                                    <option th:each="monHoc : ${DsMonHoc}" th:value="${monHoc.idMonHoc}" th:text="${monHoc.tenMonHoc}"></option> 
+                                </select>
+                            </div>
+										<div class="row">
+											 <div class="mb-3 col-md-4">
+                							<label for="input1" class="form-label">sửa học kỳ</label>
+               								<input type="text" class="form-control"name="hocKy" pattern=".*\S.*" id="iPTEN" required placeholder="Nhập số học kỳ">
+           								 </div>
+										</div>
+										
+
+            							<button type="submit" class="btn btn-warning">Update</button>
+        							</form>
+    							</div>
+                    <div class="table-data__tool">
+                                    <div class="table-data__tool-left">
+                                        <div class="rs-select2--light rs-select2--md">
+                                            <select class="js-select2" id="khoaSelect" name="property">
+                                                <option selected="selected">Lọc theo Ngành</option>
+                                                <option th:each="chuyenNganh : ${DsChuyenNganh}" th:value="${chuyenNganh.idChuyenNganh}" th:text="${chuyenNganh.tenChuyenNganh}"></option> 
+                                            </select>
+                                            <div class="dropDownSelect2"></div>
+                                        </div>
+                                        <div class="rs-select2--light rs-select2--sm">
+                                            <select class="js-select2" name="time">
+                                                <option selected="selected">Today</option>
+                                                <option value="">3 Days</option>
+                                                <option value="">1 Week</option>
+                                            </select>
+                                            <div class="dropDownSelect2"></div>
+                                        </div>
+                                        <button class="au-btn-filter">
+                                            <i class="zmdi zmdi-filter-list"></i>filters</button>
+                                            <div class="alert alert-success mb-0 d-inline-block" role="alert">
+											số chương trình:<span th:text="' '+${#lists.size(DsChuongTrinh)}"></span>
+										</div>
+                                    </div>
+                                    <div class="table-data__tool-right">
+                                        <button sec:authorize="hasRole('ADMIN')" class="au-btn au-btn-icon au-btn--green au-btn--small" onclick="openForm()">
+                                            <i class="zmdi zmdi-plus"></i>add item</button>
+                                        <div class="rs-select2--dark rs-select2--sm rs-select2--dark2">
+                                            <select class="js-select2" name="type">
+                                                <option selected="selected">Export</option>
+                                                <option value="">Option 1</option>
+                                                <option value="">Option 2</option>
+                                            </select>
+                                            <div class="dropDownSelect2"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                    <div class="table-responsive table-responsive-data2">
+                        <table class="table table-data2">
+                            <thead>
+                                <tr>                                             
+                                    <th>Chuyên Ngành</th>
+                                    <th>Môn Học</th>
+                                    <th>Học Kỳ</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <th:block th:each="chuongTrinh : ${DsChuongTrinh}">
+                                    <tr class="tr-shadow">
+                                        <td th:text="${chuongTrinh.chuyenNganh.tenChuyenNganh}"></td>
+                                        <td th:text="${chuongTrinh.monHoc.tenMonHoc}"></td>
+                                        <td th:text="${chuongTrinh.hocKy}"></td>
+                                        <td>
+                                            <div class="table-data-feature">  
+                                                <button class="item" data-toggle="tooltip" data-placement="top" title="Edit" 
+                                               th:onclick="'openFormud(this,'+ ${chuongTrinh.id.idChuyenNganh}+','+ ${chuongTrinh.id.idMonHoc}+')'">
+                                                    <i class="zmdi zmdi-edit"></i>
+                                                </button>
+                                                <form th:action="@{/ChuongTrinh/delete/{idChuyenNganh}/{idMonHoc}
+                                                				(idChuyenNganh=${chuongTrinh.id.idChuyenNganh}, idMonHoc=${chuongTrinh.id.idMonHoc})}" method="post">
+                                                    <input type="hidden" name="_method" value="DELETE">
+                                                    <button type="submit" class="item" onclick="return confirm('Bạn có chắc muốn xóa chương trình này?');" data-toggle="tooltip" data-placement="top" title="Delete">
+                                                        <i class="zmdi zmdi-delete"></i>
+                                                    </button>
+                                                </form>  
+                                            </div>
+                                        </td>
+                                    </tr>  
+                                    <tr class="spacer"></tr>  
+                                </th:block>                                                                              
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

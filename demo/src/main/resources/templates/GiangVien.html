@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:insert="QLSV :: head">
+</head>
+<body>
+<div class="main-content" th:fragment="content">         
+            <div class="section__content section__content--p30">
+                <div class="container-fluid">
+            	<div class="row">          	
+                     <div class="col-md-12">
+                                <!-- DATA TABLE -->
+                          <h2 class="title-5 m-b-35">Quản Lý Giảng Viên</h2>
+                          <div id="notialert">
+		  					  <div th:if="${error}" class="sufee-alert alert with-close alert-danger alert-dismissible fade show" id="ErrorAlert">
+    									<span class="badge badge-pill badge-danger">Error</span>
+    									<span th:text="${error}"></span>.
+    								<button type="button" class="close" data-dismiss="alert" aria-label="Close" onclick="closeAlert()">
+       									 <span aria-hidden="true">&times;</span>
+    								</button>
+							</div>
+							<div  th:if="${success}" class="sufee-alert alert with-close alert-success alert-dismissible fade show" id="SuccessAlert">
+   								<span class="badge badge-pill badge-success">Success</span>
+    							<span th:text="${success}"></span>.
+   								<button type="button" class="close" data-dismiss="alert" aria-label="Close" onclick="closeAlert()">
+     						   <span aria-hidden="true">&times;</span>
+    						</button>
+							</div>
+						</div>
+                            <div class="bg-white p-4 rounded shadow m-b-35" id="createForm">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="mb-4">Thêm Giảng Viên</h4>
+        <button class="btn btn-danger btn-light btn-sm close-btn" onclick="closeForm()">
+            <i class="zmdi zmdi-close icon-close"></i>
+        </button>
+    </div>
+
+    <form th:action="@{/GiangVien}" method="post" enctype="multipart/form-data">
+        <!-- Row 1: Ảnh giảng viên, chiếm toàn bộ hàng -->
+        <div class="row mb-3">
+            <div class="col-12 text-center">
+                <label for="hinhAnhInput" class="d-block position-relative" style="cursor: pointer;">
+                    <img id="previewImage"
+                         src="https://via.placeholder.com/150"
+                         alt="Ảnh giảng viên"
+                         class="rounded-circle border img-fluid"
+                         style="width: 150px; height: 150px; object-fit: cover; border-radius: 50%;">
+                </label>
+                <input type="file" id="hinhAnhInput" name="hinhAnh" accept="image/*" class="d-none">
+                <button type="button" class="btn btn-primary mt-2" onclick="themanh()">Chọn Ảnh</button>
+            </div>
+        </div>
+
+        <!-- Row 2: 3 cột chứa các trường nhập liệu -->
+        <div class="row mb-3">
+            <!-- Cột 1: Họ và Tên -->
+            <div class="col-md-4 col-12">
+                <div class="mb-3">
+                    <label for="hoTen" class="form-label">Họ và Tên</label>
+                    <input type="text" class="form-control" name="hoTen" id="hoTen" required placeholder="Nhập họ tên">
+                </div>
+            </div>
+            
+            <!-- Cột 2: Ngày Sinh & Giới Tính -->
+            <div class="col-md-4 col-12">
+                <div class="mb-3">
+                    <label for="ngaySinh" class="form-label">Ngày Sinh</label>
+                    <input type="date" class="form-control" name="ngaySinh" id="ngaySinh" required>
+                </div>
+             </div>
+             <div class="col-md-4 col-12">
+                <div class="mb-3">
+                    <label for="gioiTinh" class="form-label">Giới Tính</label>
+                    <select class="form-control" name="gioiTinh" id="gioiTinh">
+                        <option value="Nam">Nam</option>
+                        <option value="Nữ">Nữ</option>
+                        <option value="Khác">Khác</option>
+                    </select>
+                </div>
+            </div>
+            <!-- Row 2: Email, Số Điện Thoại, Học Vấn trên cùng một hàng -->
+<div class="row mb-3">
+    <!-- Cột 1: Email -->
+    <div class="col-md-4 col-12">
+        <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" class="form-control" name="email" id="email" required placeholder="Nhập email">
+        </div>
+    </div>
+
+    <!-- Cột 2: Số Điện Thoại -->
+    <div class="col-md-4 col-12">
+        <div class="mb-3">
+            <label for="soDienThoai" class="form-label">Số Điện Thoại</label>
+            <input type="tel" class="form-control" name="soDienThoai" id="soDienThoai" required placeholder="Nhập số điện thoại">
+        </div>
+    </div>
+
+    <!-- Cột 3: Học Vấn -->
+    <div class="col-md-4 col-12">
+        <div class="mb-3">
+            <label for="hocVan" class="form-label">Học Vấn</label>
+            <input type="text" class="form-control" name="hocVan" id="hocVan" required placeholder="Nhập học vấn">
+        </div>
+    </div>
+</div>
+
+        </div>
+
+        <!-- Row 3: Chọn Khoa -->
+        <div class="row mb-3">
+            <div class="col-12">
+                <label class="form-label">Chọn Khoa</label>
+                <select class="form-control" name="idKhoa">
+                    <option th:each="khoa : ${dsKhoa}" th:value="${khoa.idKhoa}" th:text="${khoa.tenKhoa}"></option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Nút submit -->
+        <button type="submit" class="btn btn-success">Thêm</button>
+    </form>
+</div>
+                                <div class="table-data__tool">
+                                    <div class="table-data__tool-left">
+                                        <div class="rs-select2--light rs-select2--md">
+                                            <select class="js-select2" id="khoaSelect" name="property">
+                                                <option selected="selected">Lọc theo Khoa</option>
+                                                <option th:each=" khoa: ${dsKhoa}" th:value="${khoa.idKhoa}" th:text = "${khoa.tenKhoa}"></option> 
+                                            </select>
+                                            <div class="dropDownSelect2"></div>
+                                        </div>
+                                        <div class="rs-select2--light rs-select2--sm">
+                                            <select class="js-select2" name="time">
+                                                <option selected="selected">Today</option>
+                                                <option value="">3 Days</option>
+                                                <option value="">1 Week</option>
+                                            </select>
+                                            <div class="dropDownSelect2"></div>
+                                        </div>
+                                        <button class="au-btn-filter">
+                                            <i class="zmdi zmdi-filter-list"></i>filters</button>
+                                            <div class="alert alert-success mb-0 d-inline-block" role="alert">
+											số giảng viên:<span th:text="' '+${#lists.size(dsgv)}"></span>
+										</div>
+                                    </div>
+                                    <div class="table-data__tool-right">
+                                        <button class="au-btn au-btn-icon au-btn--green au-btn--small" onclick="openForm()">
+                                            <i class="zmdi zmdi-plus"></i>add item</button>
+                                        <div class="rs-select2--dark rs-select2--sm rs-select2--dark2">
+                                            <select class="js-select2" name="type">
+                                                <option selected="selected">Export</option>
+                                                <option value="">Option 1</option>
+                                                <option value="">Option 2</option>
+                                            </select>
+                                            <div class="dropDownSelect2"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="table-responsive table-responsive-data2">
+                                    <table class="table table-data2">
+                                        <thead>
+                                            <tr>                                            
+                                                <th>Mã giảng viên</th>
+                   								<th>tên giảng viên</th>
+                    							<th>Tên Khoa</th>
+                                                <th>giới tính</th>
+                                                <th>số điên thoại</th>
+                                                <th></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                        <th:block th:each="gv : ${dsgv}">
+	
+                                            <tr  class="tr-shadow"  >
+                                               <td th:text="${gv.idGiangVien}"></td>
+                                               <td th:text="${gv.hoTen}"></td>    
+                   								<td th:text="${gv.Khoa.tenKhoa}"></td>                                                                                   
+                                                <td th:text="${gv.gioiTinh}"> </td>
+                                                <td th:text="${gv.soDienThoai}"></td>
+                                                <td> </td>                                                                                                  
+                                               
+                                                <td>
+                                                    <div class="table-data-feature">                              
+                                                        <form class="table-data-feature item" th:action="@{GiangVien/Detail/{id}(id = ${gv.idGiangVien})}"method="get">
+                                                     		<button class="item" data-toggle="tooltip"  data-placement="top" title="Chi tiết">
+                                                            		<i class="zmdi zmdi-more"></i>
+                                                        	</button> 
+                                                        </form>
+                                                        <form class="table-data-feature item" th:action="@{GiangVien/update/{id}(id = ${gv.idGiangVien})}"method="get">
+                                                            
+                                                        	<button class="item" data-toggle="tooltip" onclick="oprnFormud()" data-placement="top" title="Edit">
+                                                            	<i class="zmdi zmdi-edit"></i>
+                                                        	</button>
+                                                        </form>
+
+                                                        <form class="table-data-feature"th:action="@{/GiangVien/delete/{id}(id=${gv.idGiangVien})}" method="post">
+               			 `								<input type="hidden" name="_method" value="DELETE">
+                                                        	<button type="submit" class="item" onclick="return confirm('Bạn có chắc muốn xóa khoa này?');" data-toggle="tooltip" data-placement="top" title="Delete">
+                                                            	<i class="zmdi zmdi-delete"></i>
+                                                        	</button>   
+                                                        </form>                                 
+                                                    </div>
+                                                </td>
+                                            </tr>    
+                                             <tr class="spacer" ></tr>    
+                                            </th:block>                                                                             
+                                        </tbody>
+                                    </table>
+                                     <div class="row">
+	<div class="col col-md-12">
+		<nav>
+			<ul th:if="${TotalPage > 1}" class="pagination justify-content-center" style="flex-wrap:wrap;">
+   				 <li th:if="${currentPage > 1}" class="page-item">
+       				 <span th:if="${query != null and query != ''}">
+            			<a th:href="@{/ChuyenNganh/search(query=${query}, page=${currentPage-1})}" class="page-link"><<</a>
+       				 </span>
+        			<span th:if="${query == null or query == ''}">
+          			   <a th:href="@{/ChuyenNganh(page=${currentPage-1})}" class="page-link"><<</a>
+      			    </span>
+    			</li>  
+    			<li th:each="i : ${#numbers.sequence(1, TotalPage)}" 
+       				th:classappend="${currentPage == i ? 'active' : ''}" 
+       				class="page-item">
+       				<span th:if="${query != null and query != ''}">
+           			   <a th:href="@{/ChuyenNganh/search(query=${query}, page=${i})}" class="page-link" th:text="${i}"></a>
+       				</span>
+       				<span th:if="${query == null or query == ''}">
+            			<a th:href="@{/ChuyenNganh(page=${i})}" class="page-link" th:text="${i}"></a>
+                    </span>
+   				</li>
+   				<li th:if="${currentPage < TotalPage}" class="page-item">
+        			<span th:if="${query != null and query != ''}">
+           				 <a th:href="@{/ChuyenNganh/search(query=${query}, page=${currentPage+1})}" class="page-link">>></a>
+                    </span>
+        			<span th:if="${query == null or query == ''}">
+            			<a th:href="@{/ChuyenNganh(page=${currentPage+1})}" class="page-link">>></a>
+        			</span>
+    			</li>
+			</ul>
+		</nav>
+	</div>
+</div>
+                                </div>
+                                <!-- END DATA TABLE -->
+                            </div>
+                        </div>
+                       </div>
+                       </div>
+            <!-- END MAIN CONTENT-->
+            <!-- END PAGE CONTAINER-->
+        </div>
+</body>
+</html>
